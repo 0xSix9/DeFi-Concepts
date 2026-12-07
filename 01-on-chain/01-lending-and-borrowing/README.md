@@ -8,7 +8,7 @@ This section explains the mechanisms behind on-chain lending markets, from ordin
 
 - [Flash Loans](./01-flash-loans/README.md) — uncollateralized, transaction-atomic loans that must be settled before the transaction completes (subject to protocol-specific modes).
 
-## Learning path
+## Learning Path
 
 A useful order for studying this area:
 
@@ -19,4 +19,4 @@ A useful order for studying this area:
 
 ---
 
-[Back to the DeFi-Concepts index](../../README.md)
+[Back to On-chain Concepts](../README.md) · [Back to DeFi-Concepts](../../README.md)

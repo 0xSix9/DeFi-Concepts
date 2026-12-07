@@ -4,25 +4,45 @@ A structured knowledge base of Decentralized Finance (DeFi), covering concepts, 
 
 The goal of this repository is to build a clear, progressively organized reference for understanding how DeFi systems work — from their financial primitives to protocol design and security considerations.
 
-## Topics
+## Concept Categories
 
-### Lending & Borrowing
+DeFi concepts are organized by where their core logic primarily executes:
 
-- [Lending & Borrowing — Overview](./02-lending-and-borrowing/README.md)
-- [Flash Loans](./02-lending-and-borrowing/01-flash-loans/README.md) — atomic liquidity, callbacks, repayment, use cases, and security.
+### 01. On-chain
+Concepts whose core mechanisms and state transitions are implemented and executed by blockchain protocols and smart contracts.
 
-## Repository structure
+- [On-chain Concepts — Overview](./01-on-chain/README.md)
+- [Lending & Borrowing](./01-on-chain/01-lending-and-borrowing/README.md)
+- [Flash Loans](./01-on-chain/01-lending-and-borrowing/01-flash-loans/README.md) — atomic liquidity, callbacks, repayment, use cases, and security.
+
+### 02. Off-chain
+Concepts whose primary logic runs outside the blockchain, such as independent services, bots, and transaction-planning systems.
+
+- [Off-chain Concepts — Overview](./02-off-chain/README.md)
+
+### 03. Hybrid
+Systems that require essential on-chain and off-chain components to work together.
+
+- [Hybrid Concepts — Overview](./03-hybrid/README.md)
+
+## Repository Structure
 
 ```text
 DeFi-Concepts/
-└── 02-lending-and-borrowing/
-    ├── README.md
-    └── 01-flash-loans/
-        ├── README.md
-        └── flash-loan-lifecycle.svg
+├── 01-on-chain/
+│   ├── README.md
+│   └── 01-lending-and-borrowing/
+│       ├── README.md
+│       └── 01-flash-loans/
+│           ├── README.md
+│           └── flash-loan-lifecycle.svg
+├── 02-off-chain/
+│   └── README.md
+└── 03-hybrid/
+    └── README.md
 ```
 
-## Learning approach
+## Learning Approach
 
 Each concept aims to explain:
 
