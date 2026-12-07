@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Flash Loan Lifecycle</title>
+  <desc id="desc">A diagram showing a borrower requesting assets from a lending pool, receiving tokens, executing a callback strategy, and repaying principal plus fee in the same transaction. Failed settlement reverts the transaction.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#090d16"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity=".28"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#6ee7b7"/></marker>
+    <marker id="mutedArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#94a3b8"/></marker>
+    <style>
+      .heading{font:700 44px Inter,ui-sans-serif,system-ui,sans-serif;fill:#f8fafc;letter-spacing:1px}
+      .sub{font:400 20px Inter,ui-sans-serif,system-ui,sans-serif;fill:#a8b4c7}
+      .label{font:700 22px Inter,ui-sans-serif,system-ui,sans-serif;fill:#f8fafc}
+      .body{font:400 17px Inter,ui-sans-serif,system-ui,sans-serif;fill:#cbd5e1}
+      .small{font:600 15px Inter,ui-sans-serif,system-ui,sans-serif;fill:#a8b4c7;letter-spacing:1px}
+      .number{font:700 18px Inter,ui-sans-serif,system-ui,sans-serif;fill:#06251f}
+    </style>
+  </defs>
+  <rect width="1600" height="900" rx="34" fill="url(#bg)"/>
+  <circle cx="1390" cy="130" r="240" fill="#0f766e" opacity=".10"/>
+  <circle cx="170" cy="760" r="270" fill="#2563eb" opacity=".08"/>
+  <text x="100" y="112" class="heading">FLASH LOAN LIFECYCLE</text>
+  <text x="102" y="153" class="sub">Borrow · Execute · Settle — all inside one transaction</text>
+  <rect x="95" y="194" width="1410" height="565" rx="28" fill="#111c2c" stroke="#29384c" stroke-width="2"/>
+  <text x="130" y="242" class="small">ONE ATOMIC TRANSACTION</text>
+
+  <g filter="url(#shadow)">
+    <rect x="145" y="320" width="270" height="190" rx="22" fill="#17283a" stroke="#3b556d" stroke-width="2"/>
+    <rect x="475" y="320" width="270" height="190" rx="22" fill="#17283a" stroke="#3b556d" stroke-width="2"/>
+    <rect x="805" y="320" width="270" height="190" rx="22" fill="#17283a" stroke="#3b556d" stroke-width="2"/>
+    <rect x="1135" y="320" width="300" height="190" rx="22" fill="#102c2b" stroke="#1f927d" stroke-width="2"/>
+  </g>
+
+  <g>
+    <circle cx="180" cy="356" r="18" fill="url(#accent)"/><text x="180" y="363" text-anchor="middle" class="number">1</text>
+    <text x="215" y="364" class="label">Request</text>
+    <text x="175" y="411" class="body">Borrower calls the</text><text x="175" y="438" class="body">lending pool with:</text>
+    <text x="175" y="476" class="body">• token</text><text x="265" y="476" class="body">• amount</text>
+  </g>
+  <g>
+    <circle cx="510" cy="356" r="18" fill="url(#accent)"/><text x="510" y="363" text-anchor="middle" class="number">2</text>
+    <text x="545" y="364" class="label">Transfer</text>
+    <text x="505" y="411" class="body">Lender sends tokens</text><text x="505" y="438" class="body">to the receiver contract.</text>
+    <text x="505" y="476" class="body">Liquidity is temporary.</text>
+  </g>
+  <g>
+    <circle cx="840" cy="356" r="18" fill="url(#accent)"/><text x="840" y="363" text-anchor="middle" class="number">3</text>
+    <text x="875" y="364" class="label">Callback</text>
+    <text x="835" y="411" class="body">Lender calls receiver:</text>
+    <text x="835" y="445" fill="#6ee7b7" font-size="17" font-weight="700">executeOperation()</text>
+    <text x="835" y="480" class="body">Strategy runs here.</text>
+  </g>
+  <g>
+    <circle cx="1170" cy="356" r="18" fill="url(#accent)"/><text x="1170" y="363" text-anchor="middle" class="number">4</text>
+    <text x="1205" y="364" class="label">Settle</text>
+    <text x="1165" y="411" class="body">Make principal + fee</text>
+    <text x="1165" y="438" class="body">available to the lender.</text>
+    <text x="1165" y="476" fill="#6ee7b7" font-size="17" font-weight="700">Repayment checked</text>
+  </g>
+
+  <g fill="none" stroke="#6ee7b7" stroke-width="4" marker-end="url(#arrow)">
+    <path d="M415 415 H462"/>
+    <path d="M745 415 H792"/>
+    <path d="M1075 415 H1122"/>
+  </g>
+  <g fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="9 9" marker-end="url(#mutedArrow)">
+    <path d="M940 530 V610 H610 V530"/>
+  </g>
+  <rect x="455" y="585" width="380" height="54" rx="16" fill="#1d293b" stroke="#42536a"/>
+  <text x="645" y="619" text-anchor="middle" class="body">DEX swaps · liquidation · refinancing</text>
+
+  <path d="M1285 530 V675 H1000" fill="none" stroke="#f87171" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#mutedArrow)"/>
+  <rect x="845" y="650" width="500" height="66" rx="16" fill="#351e29" stroke="#9f465b" stroke-width="2"/>
+  <text x="1095" y="678" text-anchor="middle" fill="#fecdd3" font-size="18" font-weight="700">If repayment / validation fails</text>
+  <text x="1095" y="702" text-anchor="middle" fill="#fda4af" font-size="16">The loan transaction reverts</text>
+
+  <rect x="130" y="790" width="1340" height="58" rx="18" fill="#0d2427" stroke="#17675e"/>
+  <text x="800" y="827" text-anchor="middle" fill="#a7f3d0" font-size="20" font-weight="700">Atomicity: the complete flow succeeds together — or the lender's transaction is reverted.</text>
+</svg>
